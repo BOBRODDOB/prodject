@@ -3,78 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A colorful, printable eight-section pinwheel project about Whirligig by Paul Fleischman.">
-  <title>Whirligig — A Pinwheel of Ideas</title>
+  <title>Whirligig — One-Page Pinwheel</title>
   <style>
-    :root{--ink:#17243a;--blue:#123ee8;--sky:#bcecff;--mint:#76e2d0;--coral:#ff7892;--gold:#ffdf57;--paper:#fffdf6;--purple:#8e55d8}
-    *{box-sizing:border-box} body{margin:0;background:#e8f7ff;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
-    .toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:12px;padding:12px;background:#102c58;color:white;box-shadow:0 3px 14px #163a6533}
-    button{border:0;border-radius:999px;padding:10px 18px;font:700 14px inherit;cursor:pointer;background:var(--gold);color:#14213a}button:hover{transform:translateY(-1px)}
-    .poster{max-width:1180px;margin:22px auto;padding:30px;background:var(--paper);border:8px solid white;box-shadow:0 12px 40px #163a6525;overflow:hidden}
-    header{text-align:center;position:relative;padding:15px 15px 8px;background:linear-gradient(125deg,#d9f6ff,#fff6c9);border-radius:24px}
-    .eyebrow{margin:0;color:var(--blue);font-size:.82rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-    h1{font-size:clamp(2rem,5vw,4.3rem);line-height:.98;margin:8px 0;color:#123ee8;letter-spacing:-.05em}
-    .subtitle{margin:8px 0 16px;font-weight:700;font-size:1.04rem}.subtitle em{color:#8e3fc2}
-    .intro{max-width:850px;margin:0 auto 18px;font-size:.98rem;line-height:1.5}
-    .layout{display:grid;grid-template-columns:minmax(260px, .82fr) minmax(0,1.55fr);gap:22px;align-items:start;margin-top:22px}
-    .wheelbox{position:sticky;top:76px;text-align:center;padding:18px 14px 20px;background:#effaff;border-radius:24px;border:2px solid #c8efff}
-    .wheel{width:min(100%,390px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;border:5px solid white;box-shadow:0 8px 20px #1d385533;background:conic-gradient(from -22.5deg,#ffe780 0 45deg,#d3fff2 45deg 90deg,#ffb9c9 90deg 135deg,#d4e4ff 135deg 180deg,#ffe780 180deg 225deg,#d3fff2 225deg 270deg,#ffb9c9 270deg 315deg,#d4e4ff 315deg 360deg)}
-    .wheel:before,.wheel:after{content:"";position:absolute;background:#fff;z-index:1}.wheel:before{width:3px;height:100%;left:50%;top:0;transform:translateX(-50%)}.wheel:after{height:3px;width:100%;top:50%;left:0;transform:translateY(-50%)}
-    .diag{position:absolute;z-index:1;left:50%;top:50%;width:141.4%;height:3px;background:white;transform-origin:center}.d1{transform:translate(-50%,-50%) rotate(45deg)}.d2{transform:translate(-50%,-50%) rotate(-45deg)}
-    .hub{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;background:white;border:4px solid #263d61;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:1000;color:var(--blue);line-height:1.05}
-    .blade{position:absolute;z-index:2;width:44%;height:22%;display:grid;place-items:center;text-align:center;padding:5px;color:#1029b8;font-weight:1000;font-size:clamp(.65rem,1.2vw,.86rem);line-height:1.08;text-transform:uppercase;transform-origin:100% 100%;text-shadow:0 1px #fff}
-    .b1{left:6%;top:11%;transform:rotate(-22.5deg)}.b2{right:1%;top:12%;transform:rotate(22.5deg)}.b3{right:0;top:38%;transform:rotate(67.5deg)}.b4{right:11%;bottom:3%;transform:rotate(112.5deg)}.b5{left:12%;bottom:2%;transform:rotate(157.5deg)}.b6{left:0;top:39%;transform:rotate(202.5deg)}.b7{left:2%;top:13%;transform:rotate(247.5deg)}.b8{left:31%;top:1%;transform:rotate(292.5deg)}
-    .wheel-note{font-size:.88rem;margin:14px 4px 0;line-height:1.45}.wheel-note strong{color:var(--blue)}
-    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-    .card{padding:16px 16px 14px;border:2px solid #e1e9f4;border-radius:18px;background:#fff;box-shadow:0 4px 12px #163a650c;break-inside:avoid}
-    .card:nth-child(4n+1){border-top:6px solid var(--gold)}.card:nth-child(4n+2){border-top:6px solid var(--mint)}.card:nth-child(4n+3){border-top:6px solid var(--coral)}.card:nth-child(4n){border-top:6px solid #aebeff}
-    .card h2{margin:0 0 8px;font-size:1.02rem;color:#1738bd;display:flex;gap:8px;align-items:center}.num{width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;background:#142e67;color:#fff;font-size:.78rem}
-    .card p{margin:7px 0;font-size:.87rem;line-height:1.43}.card b{color:#172e62}.quote{padding:8px 10px;background:#f5f8ff;border-left:3px solid #849dff;border-radius:0 8px 8px 0;font-style:italic;color:#46536d}
-    .evidence{color:#7843a8;font-weight:800}.image-strip{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px auto 0}.sticker{padding:9px 14px;border-radius:50px;background:#eafff8;border:2px solid #a3ead8;font-weight:900;color:#155e6e}.sticker:nth-child(2){background:#fff0f3;border-color:#ffc3d0;color:#9e3550}.sticker:nth-child(3){background:#fff8d8;border-color:#ffe48b;color:#755600}
-    footer{margin-top:19px;padding:13px;text-align:center;background:#142e67;color:white;border-radius:14px;font-size:.86rem;line-height:1.5}footer strong{color:var(--gold)}
-    [contenteditable="true"]{outline:2px dashed transparent;border-radius:4px}[contenteditable="true"]:focus{outline-color:#7192ff;background:#f2f6ff}
-    @media(max-width:760px){.poster{margin:0;padding:16px;border-width:4px}.layout{grid-template-columns:1fr}.wheelbox{position:static}.wheel{max-width:330px}.cards{grid-template-columns:1fr}.toolbar{position:static}}
-    @media print{@page{size:landscape;margin:7mm}.toolbar{display:none}.poster{max-width:none;margin:0;padding:9mm;border:0;box-shadow:none}.layout{grid-template-columns:.75fr 1.65fr;gap:12px;margin-top:12px}.wheelbox{position:static;padding:10px}.wheel{width:100%;max-width:290px}.cards{gap:7px}.card{padding:9px;border-radius:12px}.card p{font-size:8.5pt;margin:5px 0}.card h2{font-size:10pt}.intro{font-size:9pt;margin-bottom:8px}.subtitle{margin:5px}.image-strip{margin-top:10px}footer{margin-top:10px;padding:8px;font-size:8pt}header{padding:8px}h1{font-size:32pt}}
+    :root{--ink:#17243a;--blue:#123ee8;--gold:#ffdf57;--paper:#fffdf6}
+    *{box-sizing:border-box}body{margin:0;background:#e8f7ff;color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif}
+    .toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:12px;padding:12px;background:#102c58;color:white}
+    button{border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--gold);color:#14213a}
+    .poster{max-width:1180px;margin:22px auto;padding:30px;background:var(--paper);border:8px solid white;box-shadow:0 12px 40px #163a6525}
+    header{text-align:center;padding:15px;background:linear-gradient(125deg,#d9f6ff,#fff6c9);border-radius:24px}
+    .eyebrow{margin:0;color:var(--blue);font-weight:900;letter-spacing:.14em;text-transform:uppercase}.subtitle{font-weight:800}.intro{max-width:900px;margin:10px auto;font-size:.96rem;line-height:1.5}
+    h1{font-size:clamp(2.2rem,5vw,4.3rem);margin:6px 0;letter-spacing:-.05em;color:#123ee8}
+    .layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.55fr);gap:22px;margin-top:22px}
+    .wheelbox{position:sticky;top:76px;text-align:center;padding:18px;background:#effaff;border:2px solid #c8efff;border-radius:24px}
+    .wheel{width:min(100%,390px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;border:5px solid white;box-shadow:0 8px 20px #1d385533;background:conic-gradient(#ffe780 0 45deg,#d3fff2 45deg 90deg,#ffb9c9 90deg 135deg,#d4e4ff 135deg 180deg,#ffe780 180deg 225deg,#d3fff2 225deg 270deg,#ffb9c9 270deg 315deg,#d4e4ff 315deg)}
+    .wheel:before,.wheel:after{content:"";position:absolute;background:white}.wheel:before{width:3px;height:100%;left:50%}.wheel:after{height:3px;width:100%;top:50%}
+    .diag{position:absolute;left:50%;top:50%;width:141.4%;height:3px;background:white}.d1{transform:translate(-50%,-50%) rotate(45deg)}.d2{transform:translate(-50%,-50%) rotate(-45deg)}
+    .hub{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;background:white;border:4px solid #263d61;border-radius:50%;display:grid;place-items:center;font-weight:1000;color:var(--blue);text-align:center}
+    .blade{position:absolute;z-index:2;width:44%;height:22%;display:grid;place-items:center;text-align:center;padding:5px;color:#1029b8;font-weight:1000;font-size:.78rem;line-height:1.05;text-transform:uppercase}.b1{left:6%;top:11%;transform:rotate(-22.5deg)}.b2{right:1%;top:12%;transform:rotate(22.5deg)}.b3{right:0;top:38%;transform:rotate(67.5deg)}.b4{right:11%;bottom:3%;transform:rotate(112.5deg)}.b5{left:12%;bottom:2%;transform:rotate(157.5deg)}.b6{left:0;top:39%;transform:rotate(202.5deg)}.b7{left:2%;top:13%;transform:rotate(247.5deg)}.b8{left:31%;top:1%;transform:rotate(292.5deg)}
+    .wheel-note{font-size:.86rem;line-height:1.45}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .card{padding:16px;border:2px solid #e1e9f4;border-radius:18px;background:white;break-inside:avoid}.card:nth-child(4n+1){border-top:6px solid var(--gold)}.card:nth-child(4n+2){border-top:6px solid #76e2d0}.card:nth-child(4n+3){border-top:6px solid #ff7892}.card:nth-child(4n){border-top:6px solid #aebeff}
+    .card h2{margin:0 0 8px;font-size:1.02rem;color:#1738bd;display:flex;gap:8px}.num{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#142e67;color:white;font-size:.78rem}
+    .card p{margin:7px 0;font-size:.87rem;line-height:1.43}.card b{color:#172e62}.quote{padding:8px 10px;background:#f5f8ff;border-left:3px solid #849dff;border-radius:0 8px 8px 0;font-style:italic}.evidence{color:#7843a8;font-weight:800}
+    .requirements{margin:18px 0 0;padding:14px 18px;background:#f0f7ff;border:2px solid #bed9ff;border-radius:16px}.requirements h2{margin:0 0 8px;color:#1738bd}.requirements ul{margin:0;columns:2;column-gap:32px;padding-left:22px}.requirements li{margin:5px 0;font-size:.86rem}
+    footer{margin-top:16px;padding:13px;text-align:center;background:#142e67;color:white;border-radius:14px;font-size:.86rem}
+    [contenteditable="true"]{outline:2px dashed transparent}[contenteditable="true"]:focus{outline-color:#7192ff;background:#f2f6ff}
+    @media(max-width:760px){.poster{margin:0;padding:16px;border-width:4px}.layout{grid-template-columns:1fr}.wheelbox{position:static}.cards,.requirements ul{grid-template-columns:1fr;columns:1}.wheel{max-width:330px}}
+    @media print{@page{size:landscape;margin:7mm}.toolbar{display:none}.poster{max-width:none;margin:0;padding:9mm;border:0}.layout{grid-template-columns:.75fr 1.65fr}.wheelbox{position:static}.cards{gap:7px}.card{padding:9px}.card p{font-size:8.5pt}.requirements{padding:7px}.requirements li{font-size:8pt}h1{font-size:32pt}}
   </style>
 </head>
 <body>
-  <nav class="toolbar" aria-label="Poster controls"><button onclick="window.print()">Print / Save as PDF</button><button onclick="toggleEdit()" id="editButton">Edit poster text</button></nav>
-  <main class="poster">
-    <header>
-      <p class="eyebrow">A one-page pinwheel project</p>
-      <h1>WHIRLIGIG</h1>
-      <p class="subtitle">Eight ways to explore Paul Fleischman’s story</p>
-      <p class="intro">After a tragedy, Brent is sent on a journey to build whirligigs in memory of Lea. As he travels, his work connects him to other people—and changes how he sees responsibility, healing, and himself.</p>
-    </header>
-    <section class="layout" aria-label="Eight-section project">
-      <aside class="wheelbox">
-        <div class="wheel" aria-label="Eight-slice pinwheel diagram">
-          <span class="diag d1"></span><span class="diag d2"></span>
-          <span class="blade b1">Theme</span><span class="blade b2">Figurative language</span>
-          <span class="blade b3">Character development</span><span class="blade b4">Inciting incident</span>
-          <span class="blade b5">Figurative language</span><span class="blade b6">Social issue</span>
-          <span class="blade b7">Central idea</span><span class="blade b8">Character development</span>
-          <span class="hub">WHIRLI<br>GIG</span>
-        </div>
-        <p class="wheel-note"><strong>How to finish:</strong> Replace each purple evidence prompt with an exact short quote and page number from your copy. Then print this page or save it as a PDF.</p>
-      </aside>
-      <div class="cards">
-        <article class="card"><h2><span class="num">1</span>Theme</h2><p><b>1st sentence:</b> A major theme is that taking responsibility can begin a person’s growth and healing.</p><p class="quote"><b>2nd sentence — evidence:</b> <span class="evidence">Add a short quote showing Brent accepting responsibility (p. ___).</span></p><p><b>3rd sentence:</b> Brent’s journey suggests that making amends cannot undo harm, but sincere actions can help someone change.</p></article>
-        <article class="card"><h2><span class="num">2</span>Figurative Language</h2><p class="quote"><b>Quote:</b> <span class="evidence">Copy a vivid comparison or image from the book (p. ___).</span></p><p><b>Type:</b> Label it as a simile, metaphor, personification, or imagery. Explain what the words help the reader picture.</p></article>
-        <article class="card"><h2><span class="num">3</span>Character Development</h2><p><b>1st sentence:</b> At the beginning, Brent is troubled by guilt and has difficulty facing the consequences of his actions.</p><p class="quote"><b>2nd sentence — evidence:</b> <span class="evidence">Add a quote that reveals Brent’s thoughts or feelings (p. ___).</span></p><p><b>3rd sentence:</b> This response to the crash helps explain why the journey is necessary for his development.</p></article>
-        <article class="card"><h2><span class="num">4</span>Character Development</h2><p><b>1st sentence:</b> As Brent builds the whirligigs and travels, he becomes more attentive to other people and the world around him.</p><p class="quote"><b>2nd sentence — evidence:</b> <span class="evidence">Add a quote showing a change in Brent or his perspective (p. ___).</span></p><p><b>3rd sentence:</b> His growing awareness shows that his journey is changing him, not just carrying him from place to place.</p></article>
-        <article class="card"><h2><span class="num">5</span>Inciting Incident</h2><p><b>1st sentence:</b> The car crash that kills Lea is the inciting incident that sets Brent’s story in motion.</p><p class="quote"><b>2nd sentence — evidence:</b> <span class="evidence">Add a quote describing the crash or its immediate consequences (p. ___).</span></p><p><b>3rd sentence:</b> The tragedy leads to Brent’s assignment to build whirligigs and creates the central problem he must confront.</p></article>
-        <article class="card"><h2><span class="num">6</span>Figurative Language</h2><p class="quote"><b>Quote:</b> <span class="evidence">Find a different striking example of figurative language (p. ___).</span></p><p><b>Type:</b> Identify the technique and briefly say how it adds meaning, mood, or a strong mental picture.</p></article>
-        <article class="card"><h2><span class="num">7</span>Social Issue</h2><p><b>1st sentence:</b> The novel addresses the serious consequences of impaired or reckless driving.</p><p class="quote"><b>2nd sentence — evidence:</b> <span class="evidence">Add a quote showing the crash’s effects on people (p. ___).</span></p><p><b>3rd sentence:</b> This issue matters because one dangerous decision can cause lasting harm to victims, families, and communities.</p></article>
-        <article class="card"><h2><span class="num">8</span>Central Idea</h2><p><b>1st sentence:</b> The story shows how an act meant to make amends can connect a person’s private regret to the lives of others.</p><p class="quote"><b>2nd sentence — evidence:</b> <span class="evidence">Add a quote about a whirligig or someone who encounters one (p. ___).</span></p><p><b>3rd sentence:</b> The people touched by the whirligigs help show how Brent’s effort takes on meaning beyond himself.</p></article>
-      </div>
-    </section>
-    <div class="image-strip" aria-label="Decorative symbols"><span class="sticker">✦ Responsibility</span><span class="sticker">✦ A journey toward healing</span><span class="sticker">✦ Stories connected by a whirligig</span></div>
-    <footer><strong>Before turning it in:</strong> Fill in every evidence prompt with a real quotation and page citation from your edition. Figurative-language sections need a quote, page number, and label. Add your name and decorate with color or drawings if your teacher requires it.</footer>
-  </main>
-  <script>
-    let editing=false;
-    function toggleEdit(){editing=!editing;document.querySelectorAll('.card p, .intro, footer').forEach(el=>el.contentEditable=editing);document.getElementById('editButton').textContent=editing?'Done editing':'Edit poster text';}
-  </script>
+<nav class="toolbar"><button onclick="window.print()">Print / Save as PDF</button><button onclick="toggleEdit()" id="editButton">Edit poster text</button></nav>
+<main class="poster">
+<header><p class="eyebrow">Project Requirements</p><h1>WHIRLIGIG</h1><p class="subtitle">A one-page, eight-section pinwheel project</p><p class="intro">Use the 8-section pinwheel to explore Paul Fleischman’s <i>Whirligig</i>. Each regular section has exactly three sentences: identify the concept, provide textual evidence with a citation, and explain why the concept is important.</p></header>
+<section class="layout"><aside class="wheelbox"><div class="wheel"><span class="diag d1"></span><span class="diag d2"></span><span class="blade b1">Theme</span><span class="blade b2">Figurative Language</span><span class="blade b3">Character Development</span><span class="blade b4">Inciting Incident</span><span class="blade b5">Figurative Language</span><span class="blade b6">Social Issue</span><span class="blade b7">Central Idea</span><span class="blade b8">Character Development</span><span class="hub">WHIRLI<br>GIG</span></div><p class="wheel-note">Add <b>images and color</b>, and submit a neat, creative project.</p></aside>
+<div class="cards">
+<article class="card"><h2><span class="num">1</span>Theme</h2><p><b>1st sentence:</b> One approved theme is that personal growth stems from responsibility: Brent learns to accept the consequences of his choices.</p><p class="quote"><b>2nd sentence — textual evidence:</b> <span class="evidence">Add a short quote and page number from the Square Fish/Henry Holt edition.</span></p><p><b>3rd sentence:</b> This theme matters because accepting responsibility allows Brent to move toward change and healing.</p></article>
+<article class="card"><h2><span class="num">2</span>Figurative Language</h2><p><b>Quote + citation:</b> <span class="evidence">Add a short quote and page number.</span></p><p><b>Commentary:</b> Identify the figurative-language type. For example, label it metaphor, simile, personification, hyperbole, or imagery, then explain its importance.</p></article>
+<article class="card"><h2><span class="num">3</span>Character Development</h2><p><b>1st sentence:</b> At first, Brent is overwhelmed by guilt and struggling to face the consequences of his choices.</p><p class="quote"><b>2nd sentence — textual evidence:</b> <span class="evidence">Add a quote and page number showing Brent’s thoughts or feelings.</span></p><p><b>3rd sentence:</b> This response establishes why Brent’s journey is necessary for his personal growth.</p></article>
+<article class="card"><h2><span class="num">4</span>Character Development</h2><p><b>1st sentence:</b> During his journey, Brent becomes more aware of other people and more willing to consider the effects of his actions.</p><p class="quote"><b>2nd sentence — textual evidence:</b> <span class="evidence">Add a quote and page number showing his change.</span></p><p><b>3rd sentence:</b> His growing awareness shows that responsibility is helping him change from the inside.</p></article>
+<article class="card"><h2><span class="num">5</span>Inciting Incident</h2><p><b>1st sentence:</b> The car crash that kills Lea is the inciting incident that begins Brent’s journey.</p><p class="quote"><b>2nd sentence — textual evidence:</b> <span class="evidence">Add a quote and page number describing the crash or its consequences.</span></p><p><b>3rd sentence:</b> The tragedy leads to the whirligig assignment and forces Brent to confront his actions.</p></article>
+<article class="card"><h2><span class="num">6</span>Figurative Language</h2><p><b>Quote + citation:</b> <span class="evidence">Add a different short quote and page number.</span></p><p><b>Commentary:</b> Name the technique and explain how it creates meaning, mood, or a vivid mental picture.</p></article>
+<article class="card"><h2><span class="num">7</span>Social Issue</h2><p><b>1st sentence:</b> The novel explores the serious consequences of impaired or reckless driving.</p><p class="quote"><b>2nd sentence — textual evidence:</b> <span class="evidence">Add a quote and page number showing effects on people.</span></p><p><b>3rd sentence:</b> This issue matters because one dangerous decision can cause lasting harm to victims, families, and communities.</p></article>
+<article class="card"><h2><span class="num">8</span>Central Idea</h2><p><b>1st sentence:</b> The central idea is that a sincere attempt to make amends can connect personal regret to the lives of others.</p><p class="quote"><b>2nd sentence — textual evidence:</b> <span class="evidence">Add a quote and page number about a whirligig or the person who sees it.</span></p><p><b>3rd sentence:</b> The people touched by the whirligigs show how Brent’s effort gains meaning beyond himself.</p></article>
+</div></section>
+<section class="requirements"><h2>Final Grading Requirements</h2><ul><li>Use correct <b>grammar, punctuation, and spelling</b>.</li><li>Follow the <b>CEC 6-sentence design</b> for each section.</li><li>Write complete sentences; avoid sentence fragments.</li><li>Include <b>images</b> that support the ideas.</li><li>Use <b>color</b> neatly and effectively.</li><li>Make the design <b>creative</b> and original.</li><li>Keep the complete project <b>neat</b> and easy to read.</li><li>Do not use any theme listed as prohibited.</li></ul></section>
+<footer><b>Before turning it in:</b> Replace every evidence prompt with a real quotation and page citation from the same edition. Decorate with images and color, check all spelling and punctuation, and keep the result neat.</footer>
+</main>
+<script>let editing=false;function toggleEdit(){editing=!editing;document.querySelectorAll('.card p,.intro,footer').forEach(el=>el.contentEditable=editing);document.getElementById('editButton').textContent=editing?'Done editing':'Edit poster text';}</script>
 </body>
 </html>
